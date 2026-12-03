@@ -255,7 +255,7 @@ nav.open #cross {
 }
 
 #menu li a.active {
-  text-transform: uppercase;
+  color: var(--purple);
 }
 
 nav.open #menu {
