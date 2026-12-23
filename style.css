@@ -20,7 +20,6 @@
   --pictorial-colour: #f6836e;
 }
 
-
 /* ==================================================
    1. RESET & BASE ELEMENTS
    ================================================== */
@@ -96,6 +95,15 @@ h4 {
   margin-bottom: 0.4em;
 }
 
+#organizers.section-organizers-comm>h2 {
+  margin-top: 4rem;
+}
+
+#submissions>.submission-detail-heading {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
 p {
   font-size: 1em;
   font-weight: 100;
@@ -115,7 +123,6 @@ dl dt {
   margin-top: 1rem;
   color: var(--teal);
 }
-
 
 /* ==================================================
    2. MAIN NAVIGATION
@@ -140,9 +147,6 @@ body>nav {
   padding: 0 var(--pad);
   z-index: 10;
 }
-
-
-
 
 /* ==================================================
    3. SOUND CONTROLS
@@ -183,7 +187,6 @@ body>nav {
 #soundToggle.on #soundOn {
   display: inline;
 }
-
 
 /* ==================================================
    4. MOBILE MENU BUTTON & MENU
@@ -262,7 +265,6 @@ nav.open #menu {
   display: grid;
 }
 
-
 /* ==================================================
    5. HERO
    ================================================== */
@@ -319,6 +321,13 @@ nav.open #menu {
   margin-top: 0.25em;
 }
 
+#info>time {
+  font-family: "Funnel Display", sans-serif;
+  font-size: 2.0801rem;
+  font-weight: normal;
+  color: black;
+}
+
 #info a {
   color: inherit;
   text-decoration: underline;
@@ -335,6 +344,16 @@ nav.open #menu {
   font-family: "Funnel Sans", sans-serif;
   font-size: 1em;
   font-weight: normal;
+}
+
+#opening>p,
+#opening .info-sub,
+#alongside>p,
+#alongside>time {
+  font-family: "Funnel Sans", sans-serif;
+  font-size: 1rem;
+  font-weight: 100;
+  line-height: normal;
 }
 
 #opening a {
@@ -361,13 +380,20 @@ nav.open #menu {
   color: var(--purple);
 }
 
-
 /* ==================================================
    6. SECTIONS — BASE / GENERAL
    ================================================== */
 
 section {
   padding: 2rem var(--pad);
+}
+
+.section-organizers-comm {
+  padding-top: 0;
+}
+
+.section-organizers {
+  padding-bottom: 0;
 }
 
 section>h2,
@@ -399,11 +425,13 @@ section>ol li {
   margin-bottom: 0.5rem;
 }
 
-section>article,
-.chair-group {
-  grid-column: span 4;
+section ul li::marker {
+  content: "\2736\00a0";
 }
 
+section>article {
+  grid-column: span 4;
+}
 
 /* ==================================================
    7. SECTION BACKGROUNDS
@@ -423,7 +451,6 @@ section>article,
 
 /* Light ivory background (var(--bg-light)) */
 #open-call,
-#open-call-2,
 #submissions,
 #program-committee,
 #program {
@@ -431,7 +458,6 @@ section>article,
 }
 
 /* Dark teal background (var(--teal)) */
-#theme,
 .section-theme-quote,
 #theme-quote-1,
 #theme-quote-2 {
@@ -439,12 +465,10 @@ section>article,
   color: var(--bg);
 }
 
-
 /* ==================================================
    8. THEME QUOTES
    ================================================== */
 
-#theme,
 .section-theme-quote,
 #theme-quote-1,
 #theme-quote-2 {
@@ -454,7 +478,6 @@ section>article,
   line-height: 1.1;
 }
 
-
 /* ==================================================
    9. SUBMISSIONS
    ================================================== */
@@ -462,7 +485,6 @@ section>article,
 #submissions>article>h3 {
   margin-top: 0;
 }
-
 
 /* ==================================================
    10. PROGRAM (Mobile Base)
@@ -519,7 +541,6 @@ section>article,
 .program-contribution .submission-authors {
   margin: 0;
 }
-
 
 /* ==================================================
    11. ORGANIZERS (Mobile Base)
@@ -611,11 +632,9 @@ section>article,
   object-position: left;
 }
 
-
 /* ==================================================
    12. CONTRIBUTIONS GRID (Mobile Base)
    ================================================== */
-
 
 .contributions-grid {
   grid-column: 1 / -1;
@@ -773,7 +792,6 @@ section>article,
   -webkit-box-decoration-break: clone;
 }
 
-
 /* ==================================================
    13. CONTACT
    ================================================== */
@@ -784,6 +802,10 @@ section>article,
 }
 
 #contact h2 {
+  color: var(--bg-dark);
+}
+
+#contact dt {
   color: var(--bg-dark);
 }
 
@@ -808,7 +830,6 @@ section>article,
   margin-top: 0;
 }
 
-
 /* ==================================================
    13. FOOTER
    ================================================== */
@@ -818,8 +839,6 @@ footer {
   color: var(--bg-dark);
   padding: 1rem var(--pad);
 }
-
-
 
 footer nav ul {
   list-style: none;
@@ -837,13 +856,11 @@ body>footer>nav>ul>li>a {
   text-decoration: underline;
 }
 
-
 /* ==================================================
    14. TABLET & DESKTOP (min-width: 768px)
    ================================================== */
 
 @media (min-width: 768px) {
-
   p {
     font-size: 1.2em;
   }
@@ -852,7 +869,6 @@ body>footer>nav>ul>li>a {
   section>ol {
     font-size: 1.2em;
   }
-
 
   /* ------------------------------
      NAVIGATION
@@ -907,7 +923,6 @@ body>footer>nav>ul>li>a {
     white-space: nowrap;
   }
 
-
   /* ------------------------------
      HERO
      ------------------------------ */
@@ -915,10 +930,19 @@ body>footer>nav>ul>li>a {
   #hero {
     padding-left: 5rem;
     padding-right: 5rem;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 1.3rem;
   }
 
   #hero>h1 {
     font-size: 7em;
+    grid-column: 3 / 11;
+  }
+
+  #info,
+  #opening,
+  #alongside {
+    grid-column: 1 / -1;
   }
 
   #info {
@@ -931,11 +955,17 @@ body>footer>nav>ul>li>a {
     font-size: 1.1em;
   }
 
+  #opening>p,
+  #opening .info-sub,
+  #alongside>p,
+  #alongside>time {
+    font-size: 1.2rem;
+  }
+
   #opening a,
   #alongside a {
     color: #000;
   }
-
 
   /* ------------------------------
      SECTIONS GRID
@@ -962,7 +992,6 @@ body>footer>nav>ul>li>a {
     margin-top: 0;
   }
 
-
   /* ------------------------------
      STANDARD TEXT SECTIONS
      ------------------------------ */
@@ -971,7 +1000,6 @@ body>footer>nav>ul>li>a {
   #theme-intro>p,
   #submissions>p,
   #open-call>p,
-  #open-call-2>p,
   #program-committee>p,
   .section-text>p {
     grid-column: 3 / 11;
@@ -979,8 +1007,53 @@ body>footer>nav>ul>li>a {
     width: 100%;
   }
 
+  #theme-intro>p {
+    grid-column: 1 / 11;
+    justify-self: start;
+    max-width: none;
+  }
+
+  #about>h2 {
+    grid-column: 3 / 11;
+    justify-self: start;
+  }
+
+  #about>p {
+    grid-column: 1 / 11;
+    justify-self: start;
+    max-width: none;
+  }
+
+  #program-committee>h2 {
+    grid-column: 3 / 11;
+    justify-self: start;
+  }
+
+  #program-committee>p {
+    grid-column: 1 / 11;
+    justify-self: start;
+    max-width: none;
+  }
+
+  #open-call>p {
+    grid-column: 1 / 11;
+    justify-self: start;
+    max-width: none;
+  }
+
+  #submissions>h2,
+  #submissions>h3 {
+    grid-column: 3 / 11;
+    justify-self: start;
+  }
+
+  #submissions>p {
+    grid-column: 1 / 11;
+    justify-self: start;
+    max-width: none;
+  }
+
   #open-call>ul,
-  #open-call-2>ul,
   #submissions>ul,
   #submissions>ol,
   .section-text>ul,
@@ -990,6 +1063,19 @@ body>footer>nav>ul>li>a {
     margin-left: -1.5rem;
   }
 
+  #open-call>ul {
+    grid-column: 1 / 11;
+    justify-self: start;
+    margin-left: 0;
+  }
+
+  #submissions>ul,
+  #submissions>ol {
+    grid-column: 1 / 11;
+    justify-self: start;
+    margin-left: 0;
+    max-width: none;
+  }
 
   /* ------------------------------
      PROGRAM — DESKTOP
@@ -1038,8 +1124,7 @@ body>footer>nav>ul>li>a {
     margin-bottom: 1rem;
   }
 
-  .program-contribution .submission-time,
-  .project-contribution .submission-time {
+  .program-contribution .submission-time {
     grid-column: 1 / 11;
     grid-row: 1;
 
@@ -1050,8 +1135,7 @@ body>footer>nav>ul>li>a {
     margin: 0;
   }
 
-  .program-contribution h4,
-  .project-contribution h4 {
+  .program-contribution h4 {
     grid-column: 1 / 11;
     grid-row: 2;
 
@@ -1061,10 +1145,7 @@ body>footer>nav>ul>li>a {
     margin: 0;
   }
 
-  .program-contribution .submission-authors,
-  .program-contribution .submission-author,
-  .project-contribution .submission-authors,
-  .project-contribution .submission-author {
+  .program-contribution .submission-authors {
     grid-column: 1 / 11;
     grid-row: 3;
 
@@ -1083,12 +1164,10 @@ body>footer>nav>ul>li>a {
     grid-column: 1 / 11;
   }
 
-
   /* ------------------------------
      THEME QUOTES — DESKTOP
      ------------------------------ */
 
-  #theme,
   .section-theme-quote,
   #theme-quote-1,
   #theme-quote-2 {
@@ -1098,6 +1177,12 @@ body>footer>nav>ul>li>a {
     padding-right: 5rem;
   }
 
+  #theme-quote-1>blockquote,
+  #theme-quote-2>blockquote {
+    grid-column: 3 / 13;
+    justify-self: start;
+    width: 100%;
+  }
 
   /* ------------------------------
      CONTACT — DESKTOP
@@ -1107,7 +1192,6 @@ body>footer>nav>ul>li>a {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: var(--gutter);
   }
-
 
   /* ------------------------------
      ORGANIZERS — DESKTOP
@@ -1174,6 +1258,13 @@ body>footer>nav>ul>li>a {
     margin: 0;
   }
 
+  #sponsors .sponsor-grid .sponsor-logo img,
+  .section-sponsors .sponsor-grid .sponsor-logo img {
+    width: 60%;
+    margin-inline: 0;
+    object-position: left center;
+  }
+
   #sponsors>article:empty,
   .section-sponsors>article:empty,
   .section-program-committee>article:empty,
@@ -1216,11 +1307,6 @@ body>footer>nav>ul>li>a {
   #organizers .design-chair {
     margin-bottom: 1.5rem;
   }
-
-  #organizers article.program-committee {
-    grid-column: 1 / span 4;
-  }
-
 
   /* ------------------------------
      FOOTER — DESKTOP
@@ -1265,7 +1351,6 @@ body>footer>nav>ul>li>a {
   /* ------------------------------
      CONTRIBUTIONS GRID — 3 COLUMNS (TABLET / SMALLER DESKTOP)
      ------------------------------ */
-
 
   .contributions-grid {
     grid-template-columns: repeat(3, 1fr);
@@ -1339,16 +1424,11 @@ body>footer>nav>ul>li>a {
   }
 }
 
-
-
-
-
 /* ==================================================
    16. CONTRIBUTIONS GRID — LARGE DESKTOP (min-width: 1250px)
    ================================================== */
 
 @media (min-width: 1250px) {
-
   .contributions-grid {
     grid-template-columns: repeat(5, 1fr);
   }
@@ -1414,7 +1494,6 @@ body>footer>nav>ul>li>a {
 }
 
 @media (min-width: 1440px) {
-
   .contribution-card__authors {
     font-size: 0.88rem;
   }
@@ -1428,13 +1507,11 @@ body>footer>nav>ul>li>a {
   }
 }
 
-
 /* ==================================================
    16. LARGE DESKTOP (min-width: 1200px)
    ================================================== */
 
 @media (min-width: 1200px) {
-
   /* ------------------------------
      STANDARD CENTRED CONTENT
      ------------------------------ */
@@ -1443,9 +1520,7 @@ body>footer>nav>ul>li>a {
   #theme-intro>p,
   #submissions>p,
   #open-call>p,
-  #open-call-2>p,
   #open-call>ul,
-  #open-call-2>ul,
   #submissions>ul,
   #submissions>ol,
   #program-committee>p,
@@ -1456,6 +1531,46 @@ body>footer>nav>ul>li>a {
 
     justify-self: center;
     width: 100%;
+  }
+
+  #theme-intro>p {
+    grid-column: 1 / 11;
+    justify-self: start;
+    max-width: none;
+  }
+
+  #program-committee>h2 {
+    grid-column: 1 / 11;
+    justify-self: start;
+  }
+
+  #program-committee>p {
+    grid-column: 1 / 11;
+    justify-self: start;
+    max-width: none;
+  }
+
+  #about>h2 {
+    grid-column: 3 / 11;
+    justify-self: start;
+  }
+
+  #about>p {
+    grid-column: 1 / 11;
+    justify-self: start;
+    max-width: none;
+  }
+
+  #open-call>p {
+    grid-column: 1 / 11;
+    justify-self: start;
+    max-width: none;
+  }
+
+  #open-call>ul {
+    grid-column: 3 / 11;
+    justify-self: start;
+    margin-left: 0;
   }
 
   #sponsors>p,
@@ -1472,7 +1587,6 @@ body>footer>nav>ul>li>a {
     width: 100%;
     max-width: 70ch;
   }
-
 
   /* ------------------------------
      STANDARD H4 LAYOUT
@@ -1495,7 +1609,6 @@ body>footer>nav>ul>li>a {
     margin-bottom: 0;
   }
 
-
   /* ------------------------------
      SUBMISSIONS
      ------------------------------ */
@@ -1507,17 +1620,47 @@ body>footer>nav>ul>li>a {
     margin-bottom: 0;
   }
 
+  #submissions>h2,
+  #submissions>h3,
+  #submissions>h4 {
+    grid-column: 3 / 11;
+    justify-self: start;
+  }
+
+  #submissions>p {
+    grid-column: 1 / 11;
+    justify-self: start;
+    max-width: none;
+  }
 
   /* ------------------------------
      ARTICLES
      ------------------------------ */
 
-  section>article,
-  .chair-group article {
+  section>article {
     padding-right: 2rem;
   }
-}
 
+  section#submissions>h2,
+  section#submissions>h3 {
+    grid-column: 3 / 11;
+    justify-self: start;
+  }
+
+  #submissions>p {
+    grid-column: 1 / 11;
+    justify-self: start;
+    max-width: none;
+  }
+
+  #submissions>ul,
+  #submissions>ol {
+    grid-column: 1 / 11;
+    justify-self: start;
+    margin-left: 0;
+    max-width: none;
+  }
+}
 
 /* ==================================================
    17. CONTRIBUTION DETAIL PAGES
@@ -1652,18 +1795,6 @@ body>footer>nav>ul>li>a {
   display: block;
   width: 100%;
   height: auto;
-}
-
-.section-contribution-detail .contribution-detail__placeholder {
-  width: 100%;
-  padding: 4rem 2rem;
-  border: 2px dashed var(--teal);
-  text-align: center;
-  color: var(--teal);
-  font-family: "Funnel Sans", sans-serif;
-  font-size: 1.1rem;
-  margin: 0 0 2rem 0;
-  background-color: rgba(255, 255, 255, 0.4);
 }
 
 /* Navigation Arrows — Mobile Base */
@@ -1820,12 +1951,7 @@ body>footer>nav>ul>li>a {
     height: auto;
   }
 
-  .section-contribution-detail .contribution-detail__placeholder {
-    grid-column: 3 / 13;
-    margin: 0;
-  }
 }
-
 
 /* ==================================================
    18. DESKTOP LINK HOVER EFFECTS
@@ -1933,584 +2059,6 @@ body>footer>nav>ul>li>a {
   }
 }
 
-
-/* ==================================================
-   HOMEPAGE / INDEX (Dedicated Layout System)
-   ==================================================
-   Dedicated styling system for index.html based on the
-   structural grid layout of program.html.
-   All classes use the home-* prefix to remain completely
-   isolated from program.html and other pages.
-   ================================================== */
-
-/* --------------------------------------------------
-   0. HERO HEADER (Mobile Base)
-   Controls:
-   - Full viewport height and 12-row vertical rhythm
-   - Content container styling inside the hero
-   -------------------------------------------------- */
-
-.home-hero {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-template-rows: repeat(12, minmax(0, 1fr));
-  min-height: 100svh;
-  max-height: 100svh;
-  padding: 0 var(--pad);
-  background-color: var(--bg);
-}
-
-.home-hero .home-hero__content {
-  grid-column: 1 / -1;
-  grid-row: 1 / -1;
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-template-rows: repeat(12, minmax(0, 1fr));
-  height: 100%;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  position: relative;
-  z-index: 1;
-}
-
-.home-hero .home-hero__title {
-  grid-row-start: 4;
-  align-self: end;
-  height: min-content;
-  font-size: 3em;
-  color: #000;
-  margin: 0;
-}
-
-.home-hero .home-hero__info {
-  grid-row-start: 5;
-  font-size: 1.4422em;
-  margin: 0;
-}
-
-.home-hero .home-hero__opening {
-  grid-row-start: 10;
-}
-
-.home-hero .home-hero__alongside {
-  grid-row-start: 11;
-}
-
-
-/* --------------------------------------------------
-   A. MAIN CONTAINER & SECTION CONTROLS (Mobile Base)
-   Controls:
-   - Width and max-width of main content
-   - Internal padding and external margins of sections
-   - Section height and background variants
-   -------------------------------------------------- */
-
-.home-main {
-  width: 100%;
-  max-width: none;
-  margin: 0 auto;
-  position: relative;
-}
-
-.home-section {
-  width: 100%;
-  max-width: none;
-  min-height: auto;
-  padding: 2rem var(--pad);
-  margin: 0 auto;
-  box-sizing: border-box;
-}
-
-/* Section Background Palette Variants */
-.home-section--quote {
-  background-color: var(--teal);
-  color: var(--bg);
-}
-
-.home-section--light {
-  background-color: var(--bg-light);
-}
-
-.home-section--neutral {
-  background-color: var(--bg);
-}
-
-.home-section--dark {
-  background-color: var(--teal);
-  color: var(--bg-dark);
-}
-
-
-/* --------------------------------------------------
-   B. SECTION HEADINGS, TITLES & LEADS (Mobile Base)
-   Controls:
-   - Font family, size, weight, line-height
-   - Heading margins and text alignment
-   -------------------------------------------------- */
-
-/* Main Section Title (h2) */
-.home-title {
-  font-family: "Funnel Display", sans-serif;
-  color: var(--teal);
-  font-size: 2.0801em;
-  font-weight: normal;
-  line-height: 1.15;
-  text-align: left;
-  margin-top: 1.5rem;
-  margin-bottom: 1rem;
-}
-
-.home-section--quote .home-title,
-.home-section--dark .home-title {
-  color: var(--bg-dark);
-}
-
-/* Section Subheading / Track Title (h3) */
-.home-heading {
-  font-family: "Funnel Display", sans-serif;
-  color: var(--teal);
-  font-size: 1.4422em;
-  font-weight: 500;
-  line-height: 1.1;
-  text-align: left;
-  margin-top: 1.5rem;
-  margin-bottom: 0.35rem;
-}
-
-.home-section--quote .home-heading,
-.home-section--dark .home-heading {
-  color: var(--bg);
-}
-
-/* Large Display Theme Quotes (Theme 1 & 2) */
-.home-heading--quote {
-  font-family: "Funnel Display", sans-serif;
-  font-size: 2.0801em;
-  font-weight: 300;
-  line-height: 1.1;
-  text-align: left;
-  margin-top: 0;
-  margin-bottom: 1.5rem;
-  color: var(--bg);
-}
-
-.home-section--light .home-heading--quote {
-  color: var(--teal);
-}
-
-/* Section Intro / Lead Paragraph (like room/time in program.html) */
-.home-lead {
-  font-family: "Funnel Sans", sans-serif;
-  font-size: 1em;
-  font-weight: 100;
-  line-height: 1.4;
-  color: inherit;
-  margin: 0 0 1rem 0;
-}
-
-
-/* --------------------------------------------------
-   C. CONTENT ITEM / CONTRIBUTION BLOCK (Mobile Base)
-   Structural reference: .program-contribution
-   Controls:
-   - Block width, margins, and spacing between items
-   -------------------------------------------------- */
-
-.home-item {
-  width: 100%;
-  margin-top: 1.3rem;
-  margin-bottom: 2rem;
-  padding: 0;
-}
-
-.home-item:last-child {
-  margin-bottom: 0;
-}
-
-
-/* --------------------------------------------------
-   D. ITEM COMPONENTS (Meta, Title, Body & Lists)
-   Controls:
-   - Label/Time metadata typography & margins
-   - Block title (h4) typography & margins
-   - Body paragraph line-height, font-size, spacing
-   - Bulleted / numbered list formatting
-   -------------------------------------------------- */
-
-/* Item Metadata / Kicker / Category / Time */
-.home-item__meta {
-  font-family: "Funnel Sans", sans-serif;
-  font-size: 1em;
-  font-weight: 400;
-  line-height: 1.3;
-  color: var(--teal);
-  margin: 0 0 0.35rem 0;
-}
-
-.home-section--quote .home-item__meta,
-.home-section--dark .home-item__meta {
-  color: var(--bg-dark);
-}
-
-/* Item Title / Headline (h4) */
-.home-item__title {
-  font-family: "Funnel Display", sans-serif;
-  color: var(--teal);
-  font-size: 1.4422em;
-  font-weight: 500;
-  line-height: 1.1;
-  width: 100%;
-  margin: 0 0 0.35rem 0;
-}
-
-.home-item__title a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.home-section--quote .home-item__title,
-.home-section--dark .home-item__title {
-  color: var(--bg);
-}
-
-/* Item Body / Paragraph Text */
-.home-item__body {
-  font-family: "Funnel Sans", sans-serif;
-  font-size: 1em;
-  font-weight: 100;
-  line-height: 1.45;
-  margin: 0;
-  width: 100%;
-  max-width: none;
-}
-
-.home-item__body p {
-  margin-top: 0;
-  margin-bottom: 1rem;
-}
-
-.home-item__body p:last-child {
-  margin-bottom: 0;
-}
-
-/* Item Lists */
-.home-item__list {
-  padding-left: 1.5rem;
-  margin-top: 0.5rem;
-  margin-bottom: 1rem;
-  font-weight: 100;
-  line-height: 1.45;
-}
-
-.home-item__list li {
-  font-size: 1em;
-  margin-bottom: 0.5rem;
-}
-
-.home-item__affiliation {
-  font-weight: 400;
-  color: var(--teal);
-  margin-bottom: 0.5rem;
-}
-
-.home-section--quote .home-item__affiliation,
-.home-section--dark .home-item__affiliation {
-  color: var(--bg-dark);
-}
-
-
-/* --------------------------------------------------
-   E. CONTACT SECTION (Mobile Base)
-   Controls:
-   - Contact definitions list grid and spacing
-   -------------------------------------------------- */
-
-.home-contact-list {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 1rem 0.5rem;
-  margin: 0;
-}
-
-.home-contact-list dt {
-  font-weight: bold;
-  color: var(--bg-dark);
-  margin-top: 0;
-  margin-bottom: 0.25rem;
-}
-
-.home-contact-list dd {
-  margin-left: 0;
-  margin-bottom: 0;
-}
-
-.home-contact-list dd a {
-  color: var(--bg-dark);
-}
-
-.home-contact-list dd p {
-  font-size: 0.95em;
-  font-weight: 100;
-  margin-top: 0.25rem;
-}
-
-
-/* --------------------------------------------------
-   F. MEDIA & VISUAL ELEMENTS
-   Controls:
-   - Sizing and responsive scaling of visual elements
-   -------------------------------------------------- */
-
-.home-media {
-  width: 100%;
-  max-width: 100%;
-  height: auto;
-  display: block;
-}
-
-
-/* ==================================================
-   HOMEPAGE / INDEX — TABLET & DESKTOP (min-width: 768px)
-   Structural Reference: PROGRAM — DESKTOP
-   Controls:
-   - 12-column grid structure
-   - Column placement and column spanning
-   - Desktop spacing, gaps, and typography scaling
-   ================================================== */
-
-@media (min-width: 768px) {
-
-  /* Hero Header Grid Placement */
-  #hero.home-hero {
-    grid-template-columns: 1fr;
-    grid-template-rows: repeat(12, minmax(0, 1fr));
-    padding-left: 5rem;
-    padding-right: 5rem;
-  }
-
-  #hero.home-hero .home-hero__content {
-    grid-column: 1 / -1;
-    grid-row: 1 / -1;
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-template-rows: repeat(12, minmax(0, 1fr));
-    column-gap: 1.3rem;
-    row-gap: 0;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-  }
-
-  #hero.home-hero .home-hero__title {
-    grid-column: 12 / 3;
-    grid-row-start: 4;
-    align-self: end;
-    height: min-content;
-    font-size: 7em;
-    color: #000;
-    margin: 0;
-  }
-
-  #hero.home-hero .home-hero__info {
-    grid-column: 12 / 1;
-    grid-row-start: 5;
-    font-size: 2.5em;
-    margin: 0;
-  }
-
-  #hero.home-hero .home-hero__opening {
-    grid-column: 12 / 1;
-    grid-row-start: 10;
-    align-self: start;
-    font-size: 1.1em;
-    margin: 0;
-  }
-
-  #hero.home-hero .home-hero__alongside {
-    grid-column: 12 / 1;
-    grid-row-start: 11;
-    align-self: start;
-    font-size: 1.1em;
-    margin: 0;
-  }
-
-  /* Section Grid Container */
-  .home-section {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: 1.3rem;
-    row-gap: 1.3rem;
-    align-content: start;
-    align-items: start;
-    padding-top: 3.5rem;
-    padding-bottom: 3.5rem;
-    padding-left: 5rem;
-    padding-right: 5rem;
-  }
-
-  /* Main Title (h2) spanning all 12 columns */
-  .home-title {
-    grid-column: 1 / -1;
-    margin-top: 0;
-    margin-bottom: 0.5rem;
-  }
-
-  /* Subheadings (h3) in columns 3 to 10 (matching program.html #program>h3) */
-  .home-heading {
-    grid-column: 3 / 11;
-    justify-self: start;
-    width: 100%;
-    margin-top: 0;
-    margin-bottom: -0.95rem;
-  }
-
-  /* Large Display Quotes spanning full width on desktop */
-  #theme-quote-1.home-section,
-  #theme-quote-2.home-section {
-    font-size: 1rem;
-  }
-
-  .home-heading--quote,
-  #theme-quote-1>h3,
-  #theme-quote-2>h3 {
-    grid-column: 1 / -1;
-    font-size: 2.5rem;
-    line-height: 1.15;
-    margin-top: 0;
-    margin-bottom: 1.5rem;
-  }
-
-  /* Lead summary paragraph (matching program.html #program>p) */
-  .home-lead {
-    grid-column: 3 / 11;
-    justify-self: start;
-    width: 100%;
-    max-width: none;
-    font-size: 1.2em;
-    line-height: 1.45;
-    margin: 0;
-  }
-
-  /* Contribution Item Block: 12-column subgrid (matching .program-contribution) */
-  .home-item {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: 1.3rem;
-    row-gap: 0.35rem;
-    width: 100%;
-    margin-top: 0;
-    margin-bottom: 1rem;
-  }
-
-  /* Item Sub-elements Grid Rows & Column Spans */
-  .home-item__meta {
-    grid-column: 1 / -1;
-    grid-row: 1;
-    justify-self: start;
-    width: 100%;
-    max-width: none;
-    font-size: 1.1em;
-    margin: 0;
-  }
-
-  .home-item__title {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    justify-self: start;
-    width: 100%;
-    margin: 0;
-  }
-
-  .home-item__body {
-    grid-column: 1 / -1;
-    grid-row: 3;
-    justify-self: start;
-    width: 100%;
-    max-width: none;
-    font-size: 1.2em;
-    margin: 0;
-  }
-
-  .home-item__list {
-    font-size: 1em;
-    padding-left: 1.5rem;
-    margin-left: -1.5rem;
-  }
-
-  /* Open Call: paragraph starts at column 3; list stays on column 1 */
-  #open-call .home-item__body {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: 1.3rem;
-  }
-
-  #open-call .home-item__body p {
-    grid-column: 3 / 11;
-    width: 100%;
-  }
-
-  #open-call .home-item__body .home-item__list {
-    grid-column: 1 / -1;
-  }
-
-  /* Organizers specific bio width (matching 10 columns width) */
-  .home-item--organizer .home-item__body {
-    grid-column: 1 / 11;
-  }
-
-  /* Contact List: 4 items across 12-column desktop grid */
-  .home-contact-list {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--gutter);
-    row-gap: 1rem;
-  }
-
-  .home-contact-list>div {
-    grid-column: span 3;
-  }
-}
-
-
-/* ==================================================
-   HOMEPAGE / INDEX — LARGE DESKTOP (min-width: 1200px)
-   Controls:
-   - Centered content columns (cols 3 to 10)
-   - Large display typography fine-tuning
-   ================================================== */
-
-@media (min-width: 1200px) {
-
-  .home-section {
-    padding-left: 5rem;
-    padding-right: 5rem;
-  }
-
-  #theme-quote-1.home-section,
-  #theme-quote-2.home-section {
-    font-size: 1rem;
-  }
-
-  .home-heading--quote,
-  #theme-quote-1>h3,
-  #theme-quote-2>h3 {
-    font-size: 2.5rem;
-  }
-
-  /* Align general body text to columns 3 to 10 for optimal reading line length */
-  #theme-intro .home-item__body,
-  #about .home-item__body,
-  #program-committee .home-item__body {
-    grid-column: 3 / 11;
-  }
-}
-
-
 /* ==================================================
    19. EXHIBITION PAGE (Dedicated Styles)
    Custom styles for exhibition.html.
@@ -2535,7 +2083,6 @@ body>footer>nav>ul>li>a {
 }
 
 .contribution-intro,
-.contributions-intro,
 .program-intro,
 .page-exhibition .exhibition-intro {
   width: 100%;
@@ -2544,7 +2091,6 @@ body>footer>nav>ul>li>a {
 }
 
 .contribution-intro__text,
-.contributions-intro__text,
 .program-intro__text,
 .page-exhibition .exhibition-intro__text {
   font-family: "Funnel Sans", sans-serif;
@@ -2591,18 +2137,6 @@ body>footer>nav>ul>li>a {
   line-height: 1;
 }
 
-.page-exhibition .exhibition-keynote__speaker--compact,
-.page-exhibition .ex-program-list {
-  font-family: "Funnel Sans", sans-serif;
-  font-size: 1rem;
-  font-weight: normal;
-  line-height: 1.2;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  margin-top: 0;
-  margin-bottom: 0.5rem;
-}
-
 .page-exhibition .exhibition-keynote__meta {
   font-family: "Funnel Sans", sans-serif;
   font-size: 1rem;
@@ -2645,241 +2179,250 @@ body>footer>nav>ul>li>a {
   margin-bottom: 0;
 }
 
+.page-exhibition .exhibition-keynote__image,
+.page-exhibition figure.exhibition-keynote__speaker {
+  width: 100%;
+  margin: 0 0 2rem 0;
+}
 
-  .page-exhibition .exhibition-keynote__image,
-  .page-exhibition figure.exhibition-keynote__speaker {
-    width: 100%;
-    margin: 0 0 2rem 0;
+.page-exhibition .exhibition-keynote__image img,
+.page-exhibition figure.exhibition-keynote__speaker img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Contribution Sample Section */
+.page-exhibition .exhibition-contribution-item {
+  width: 100%;
+  margin-top: 1.3rem;
+  margin-bottom: 2rem;
+}
+
+#exhibition-contributions h4,
+#exhibition-contributions>h4,
+.page-exhibition .exhibition-contribution-item h4 {
+  font-family: "Funnel Display", sans-serif;
+  color: var(--teal);
+  font-size: 1.4422em;
+  font-weight: 500;
+  line-height: 1.1;
+  margin: 0 0 0.35rem 0;
+  text-transform: uppercase;
+}
+
+/* --- Tablet & Desktop (min-width: 768px) --- */
+@media (min-width: 768px) {
+  .page-exhibition .section-exhibition {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 1.3rem;
+    row-gap: 1.3rem;
+    align-content: start;
+    align-items: start;
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+    padding-left: 5rem;
+    padding-right: 5rem;
   }
 
+  /* Opening Section */
+  #contributions>h2,
+  .page-exhibition .section-exhibition-opening h2 {
+    grid-column: 1 / 11;
+    margin-top: 1rem;
+    line-height: 1;
+  }
 
-    .page-exhibition .exhibition-keynote__image img,
-    .page-exhibition figure.exhibition-keynote__speaker img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
+  .contribution-intro,
+  .program-intro,
+  .page-exhibition .exhibition-intro {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 1.3rem;
+    width: 100%;
+    margin-top: 0;
+    margin-bottom: 1rem;
+  }
 
-    /* Projects Section */
-    .page-exhibition .exhibition-projects__title {
-      font-family: "Funnel Display", sans-serif;
-      color: var(--teal);
-      font-size: 2.0801em;
-      font-weight: normal;
-      margin-top: 1.5rem;
-      margin-bottom: 1rem;
-    }
+  .contribution-intro__text,
+  .program-intro__text,
+  .page-exhibition .exhibition-intro__text {
+    grid-column: 1 / 11;
+    font-size: 1.2em;
+    font-weight: 100;
+    line-height: normal;
+    margin: 0;
+  }
 
-    /* Contribution Sample Section */
-    .page-exhibition .exhibition-contribution-item {
-      width: 100%;
-      margin-top: 1.3rem;
-      margin-bottom: 2rem;
-    }
+  /* Keynote Section & Program Keynote Block */
+  .program-keynote {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 1.3rem;
+    row-gap: 1.3rem;
+    width: 100%;
+    margin-top: 2rem;
+    margin-bottom: -0.8rem;
+  }
 
-    #exhibition-contributions h4,
-    #exhibition-contributions>h4,
-    .page-exhibition .exhibition-contribution-item h4 {
-      font-family: "Funnel Display", sans-serif;
-      color: var(--teal);
-      font-size: 1.4422em;
-      font-weight: 500;
-      line-height: 1.1;
-      margin: 0 0 0.35rem 0;
-      text-transform: uppercase;
-    }
+  .program-keynote:first-of-type {
+    margin-top: 0;
+  }
 
+  .program-keynote .exhibition-keynote__category {
+    grid-column: 3 / 13;
+    grid-row: 1;
+    font-size: 1.1rem;
+    margin-top: 0;
+    margin-bottom: -0.6rem;
+  }
 
-    /* --- Tablet & Desktop (min-width: 768px) --- */
-    @media (min-width: 768px) {
+  .page-exhibition .exhibition-keynote__category {
+    grid-column: 3 / 13;
+    font-size: 1.1rem;
+    margin-top: 2rem;
+    margin-bottom: 0.7rem;
+  }
 
-      .page-exhibition .section-exhibition {
-        display: grid;
-        grid-template-columns: repeat(12, minmax(0, 1fr));
-        column-gap: 1.3rem;
-        row-gap: 1.3rem;
-        align-content: start;
-        align-items: start;
-        padding-top: 3.5rem;
-        padding-bottom: 3.5rem;
-        padding-left: 5rem;
-        padding-right: 5rem;
-      }
+  .program-keynote .exhibition-keynote__speaker {
+    grid-column: 3 / 13;
+    grid-row: 2;
+    font-size: 2.0801em;
+    font-weight: normal;
+    line-height: 1;
+    margin-top: 0;
+    margin-bottom: -0.6rem;
+  }
 
-      /* Opening Section */
-      #contributions>h2,
-      .page-exhibition .section-exhibition-opening h2 {
-        grid-column: 1 / 11;
-        margin-top: 1rem;
-        line-height: 1;
-      }
+  #exhibition-keynote>h2,
+  .page-exhibition .exhibition-keynote__speaker {
+    grid-column: 3 / 13;
+    font-size: 2.0801em;
+    font-weight: normal;
+    line-height: 1;
+    margin-top: 0;
+    margin-bottom: -0.6rem;
+  }
 
-      .contribution-intro,
-      .contributions-intro,
-      .program-intro,
-      .page-exhibition .exhibition-intro {
-        grid-column: 1 / -1;
-        display: grid;
-        grid-template-columns: repeat(12, minmax(0, 1fr));
-        column-gap: 1.3rem;
-        width: 100%;
-        margin-top: 0;
-        margin-bottom: 1rem;
-      }
+  .program-keynote .exhibition-keynote__meta {
+    grid-column: 3 / 13;
+    grid-row: 3;
+    font-size: 1.1rem;
+    margin-top: 0;
+    margin-bottom: 0;
+    align-self: center;
+  }
 
-      .contribution-intro__text,
-      .contributions-intro__text,
-      .program-intro__text,
-      .page-exhibition .exhibition-intro__text {
-        grid-column: 1 / 11;
-        font-size: 1.2em;
-        font-weight: 100;
-        line-height: normal;
-        margin: 0;
-      }
+  .page-exhibition .exhibition-keynote__meta {
+    grid-column: 3 / 13;
+    font-size: 1.1rem;
+    margin-top: 0;
+    margin-bottom: 0;
+    align-self: center;
+  }
 
-      /* Keynote Section & Program Keynote Block */
-      .program-keynote {
-        grid-column: 1 / -1;
-        display: grid;
-        grid-template-columns: repeat(12, minmax(0, 1fr));
-        column-gap: 1.3rem;
-        row-gap: 1.3rem;
-        width: 100%;
-        margin-top: 2rem;
-        margin-bottom: -0.8rem;
-      }
+  .page-exhibition .exhibition-keynote__bio {
+    grid-column: 1 / 11;
+    width: 100%;
+    max-width: none;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+  }
 
-      .program-keynote:first-of-type {
-        margin-top: 0;
-      }
+  .page-exhibition .exhibition-keynote__bio p {
+    font-size: 1.2em;
+    font-weight: 100;
+    line-height: normal;
+    margin-bottom: 1rem;
+    max-width: none;
+  }
 
-      .program-keynote .exhibition-keynote__category {
-        grid-column: 3 / 13;
-        grid-row: 1;
-        font-size: 1.1rem;
-        margin-top: 0;
-        margin-bottom: -0.6rem;
-      }
+  .page-exhibition .exhibition-keynote__bio p:last-child {
+    margin-bottom: 0;
+  }
 
-      .page-exhibition .exhibition-keynote__category {
-        grid-column: 3 / 13;
-        font-size: 1.1rem;
-        margin-top: 2rem;
-        margin-bottom: 0.7rem;
-      }
+  #exhibition-keynote>figure,
+  .page-exhibition .exhibition-keynote__image {
+    grid-column: 3 / 11;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+  }
 
-      .program-keynote .exhibition-keynote__speaker {
-        grid-column: 3 / 13;
-        grid-row: 2;
-        font-size: 2.0801em;
-        font-weight: normal;
-        line-height: 1;
-        margin-top: 0;
-        margin-bottom: -0.6rem;
-      }
+  #exhibition-keynote>figure.exhibition-keynote__speaker,
+  .page-exhibition figure.exhibition-keynote__speaker {
+    grid-column: 3 / 11;
+    width: calc(100% / 3);
+    max-width: 100%;
+    margin: 0;
+  }
 
-      #exhibition-keynote>h2,
-      .page-exhibition .exhibition-keynote__speaker {
-        grid-column: 3 / 13;
-        font-size: 2.0801em;
-        font-weight: normal;
-        line-height: 1;
-        margin-top: 0;
-        margin-bottom: -0.6rem;
-      }
+  /* Contribution Sample Section */
+  .page-exhibition .exhibition-contribution-item {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 1.3rem;
+    row-gap: 0rem;
+    width: 100%;
+    margin-top: 0;
+    margin-bottom: 1rem;
+  }
 
-      .page-exhibition .ex-program-list {
-        grid-column: 3 / 13;
-        font-family: "Funnel Sans", sans-serif;
-        font-size: 1rem;
-        font-weight: normal;
-        line-height: 1.2;
-        letter-spacing: 0.02em;
-        text-transform: uppercase;
-        margin-top: 0;
-        margin-bottom: 0.5rem;
-      }
+  .page-exhibition .exhibition-contribution-item h4 {
+    grid-column: 1 / 11;
+    margin: 0;
+  }
 
-      .program-keynote .exhibition-keynote__meta {
-        grid-column: 3 / 13;
-        grid-row: 3;
-        font-size: 1.1rem;
-        margin-top: 0;
-        margin-bottom: 0;
-        align-self: center;
-      }
+  .page-exhibition .exhibition-contribution-item .submission-authors {
+    grid-column: 1 / 11;
+    margin: 0;
+  }
+}
 
-      .page-exhibition .exhibition-keynote__meta {
-        grid-column: 3 / 13;
-        font-size: 1.1rem;
-        margin-top: 0;
-        margin-bottom: 0;
-        align-self: center;
-      }
+@media (max-width: 767.98px) {
+  #info>time {
+    font-family: "Funnel Sans", sans-serif;
+    font-size: inherit;
+    font-weight: inherit;
+    color: inherit;
+  }
 
-      .page-exhibition .exhibition-keynote__bio {
-        grid-column: 1 / 11;
-        width: 100%;
-        max-width: none;
-        margin-top: 0;
-        margin-bottom: 1.5rem;
-      }
+  #opening .info-sub {
+    font-size: 1em;
+    font-weight: normal;
+  }
 
-      .page-exhibition .exhibition-keynote__bio p {
-        font-size: 1.2em;
-        font-weight: 100;
-        line-height: normal;
-        margin-bottom: 1rem;
-        max-width: none;
-      }
+  #alongside>time {
+    font-size: inherit;
+    font-weight: normal;
+    color: inherit;
+  }
 
-      .page-exhibition .exhibition-keynote__bio p:last-child {
-        margin-bottom: 0;
-      }
+  #contact dt {
+    color: var(--teal);
+  }
 
-      #exhibition-keynote>figure,
-      .page-exhibition .exhibition-keynote__image {
-        grid-column: 3 / 11;
-        width: 100%;
-        max-width: 100%;
-        margin: 0;
-      }
+  .section-organizers-comm {
+    padding-top: 2rem;
+  }
 
-      #exhibition-keynote>figure.exhibition-keynote__speaker,
-      .page-exhibition figure.exhibition-keynote__speaker {
-        grid-column: 3 / 11;
-        width: calc(100% / 3);
-        max-width: 100%;
-        margin: 0;
-      }
+  .section-organizers {
+    padding-bottom: 2rem;
+  }
 
-      /* Projects Section */
-      .page-exhibition .exhibition-projects__title {
-        grid-column: 1 / 11;
-        font-size: 2.5rem;
-        margin-top: 0;
-      }
+  #organizers.section-organizers-comm>h2 {
+    margin-top: 1.5rem;
+  }
 
-      /* Contribution Sample Section */
-      .page-exhibition .exhibition-contribution-item {
-        grid-column: 1 / -1;
-        display: grid;
-        grid-template-columns: repeat(12, minmax(0, 1fr));
-        column-gap: 1.3rem;
-        row-gap: 0rem;
-        width: 100%;
-        margin-top: 0;
-        margin-bottom: 1rem;
-      }
+  #submissions>.submission-detail-heading {
+    font-size: 1em;
+    margin-top: 1em;
+    margin-bottom: 0.4em;
+  }
+}
 
-      .page-exhibition .exhibition-contribution-item h4 {
-        grid-column: 1 / 11;
-        margin: 0;
-      }
-
-      .page-exhibition .exhibition-contribution-item .submission-authors {
-        grid-column: 1 / 11;
-        margin: 0;
-      }
-    }
+/* This website was designed and developed by Ginevra Terenghi with support from Antigravity. Luca Draisci helped to structure initial grid and menu. QR-code generator from Matteo Subet on https://qrcode.zumat.ch/. Contents from the General Committee and participants. */

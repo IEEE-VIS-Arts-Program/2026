@@ -416,10 +416,9 @@ void main(){
   const flt =
     gl.getExtension("EXT_color_buffer_float") ||
     gl.getExtension("EXT_color_buffer_half_float");
-  const FMT =
-    flt ?
-      { internal: gl.R16F, type: gl.HALF_FLOAT, enc: [1, 0], dec: [1, 0] }
-      : {
+  const FMT = flt
+    ? { internal: gl.R16F, type: gl.HALF_FLOAT, enc: [1, 0], dec: [1, 0] }
+    : {
         internal: gl.R8,
         type: gl.UNSIGNED_BYTE,
         enc: [0.25, 0.5],

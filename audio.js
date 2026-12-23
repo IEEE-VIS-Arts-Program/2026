@@ -402,11 +402,6 @@ document.addEventListener("DOMContentLoaded", () => {
     setSound(!audioStarted ? true : !isPlaying);
   }
 
-  // idempotent "turn on" — used by the hero canvas; never mutes
-  function enableSound() {
-    if (!(audioStarted && isPlaying)) setSound(true);
-  }
-
   soundToggle.addEventListener("click", (e) => {
     e.stopPropagation();
     toggleSound();
@@ -452,16 +447,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // ── PAST HERO → nearest text section drives its mapped colour ──
   const sectionSynth = {
-    theme: "teal",
     "theme-quote-1": "teal",
     "theme-quote-2": "teal",
     "theme-intro": "lavender",
     about: "lavender",
-    "about-visap": "lavender",
     "open-call": "lavender",
-    "open-call-2": "lavender",
     submissions: "orange",
-    inquiries: "orange",
     organizers: "yellow",
     contact: "teal",
     program: "orange",

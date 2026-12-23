@@ -93,11 +93,7 @@ async function boot() {
 
   // Adjust shared colors in memory to match the website palette from style.css
   const adjustedTmpl = tmpl
-    .replace("vec3 C_TEAL     = vec3(0.024, 0.247, 0.259);", "vec3 C_TEAL     = vec3(0.024, 0.247, 0.259);")  // Website --teal: #063f42
-    .replace("vec3 C_LAVENDER = vec3(0.714, 0.408, 0.863);", "vec3 C_LAVENDER = vec3(0.714, 0.408, 0.863);")  // Website --purple: #b668dc
     .replace("vec3 C_ORANGE   = vec3(0.965, 0.416, 0.345);", "vec3 C_ORANGE   = vec3(0.965, 0.514, 0.431);")  // Website --orange: #f6836e
-    .replace("vec3 C_YELLOW   = vec3(0.894, 0.863, 0.208);", "vec3 C_YELLOW   = vec3(0.894, 0.863, 0.208);")  // Website --yellow: #e4dc35
-    .replace("vec3 C_PINK     = vec3(0.941, 0.424, 0.471);", "vec3 C_PINK     = vec3(0.941, 0.424, 0.471);")  // Website pink
     .replace("vec3 GROUND     = vec3(0.929, 0.882, 0.839);", "vec3 GROUND     = vec3(0.965, 0.945, 0.914);"); // Website --bg: #f6f1e9
 
   const { meta, src } = inject(adjustedTmpl, LAYERS);
